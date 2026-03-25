@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مختبر الشخصيات التفاعلي</title>
+    <!-- Google Fonts: Cairo -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-animation">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <div class="container">
+        <!-- Landing Section -->
+        <section id="landing" class="glass-card active">
+            <div class="icon-container">
+                <i class="fa-solid fa-flask-vial"></i>
+            </div>
+            <h1>مختبر الشخصيات التفاعلي</h1>
+            <p>اكتشف نفسك من خلال اختباراتنا الممتعة والدقيقة.</p>
+            
+            <div class="quizzes-list">
+                <div class="quiz-card">
+                    <div class="quiz-info">
+                        <h3><i class="fa-solid fa-laptop-code"></i> أي نوع من المبرمجين أنت؟</h3>
+                        <p>هل أنت مهووس بالواجهات الأمامية، أم عبقري خوادم، أم باحث في الذكاء الاصطناعي؟</p>
+                    </div>
+                    <button class="btn-primary" onclick="startQuiz('programmer')">ابدأ الاختبار <i class="fa-solid fa-arrow-left"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quiz Section -->
+        <section id="quiz" class="glass-card hidden">
+            <div class="progress-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            <p class="question-counter" id="question-counter">السؤال 1 من 5</p>
+            
+            <h2 id="question-text" class="question-text">جاري التحميل...</h2>
+            
+            <div id="options-container" class="options-container">
+                <!-- Options will be dynamically injected here -->
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section id="results" class="glass-card hidden">
+            <h2 class="result-title">نتيجتك هي:</h2>
+            <div class="result-badge">
+                <i id="result-icon" class="fa-solid fa-star"></i>
+            </div>
+            <h1 id="result-name" class="result-name">-</h1>
+            <p id="result-desc" class="result-desc">-</p>
+            
+            <div class="result-details">
+                <div class="detail-card strengths">
+                    <h3><i class="fa-solid fa-bolt"></i> نقاط قوتك</h3>
+                    <ul id="result-strengths"></ul>
+                </div>
+                <div class="detail-card weaknesses">
+                    <h3><i class="fa-solid fa-triangle-exclamation"></i> تحدياتك</h3>
+                    <ul id="result-weaknesses"></ul>
+                </div>
+                <div class="detail-card next-steps">
+                    <h3><i class="fa-solid fa-book-open"></i> ماذا تتعلم بعد ذلك؟</h3>
+                    <ul id="result-learning"></ul>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn-secondary" onclick="resetApp()"><i class="fa-solid fa-rotate-right"></i> إعادة الاختبار</button>
+                <button class="btn-primary" onclick="shareResult()"><i class="fa-solid fa-share-nodes"></i> شارك نتيجتك</button>
+            </div>
+        </section>
+    </div>
+
+    <!-- Canvas for Confetti -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
